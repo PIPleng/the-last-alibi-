@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#17191f">
+<title>THE LAST ALIBI : คำให้การสุดท้าย</title>
+<style>
+:root{--bg:#17191f;--panel:#22252e;--panel2:#2c303b;--gold:#d8b77c;--cream:#f3eee5;--muted:#a8a8ad;--red:#a94f55;--line:#47434a}
+*{box-sizing:border-box}body{margin:0;background:#101116;color:var(--cream);font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif}button{font:inherit;color:inherit;border:0;cursor:pointer}#app{max-width:900px;min-height:100dvh;margin:auto;background:var(--bg);display:flex;flex-direction:column;box-shadow:0 0 50px #0008}
+header{padding:12px 16px;background:#17191fee;border-bottom:1px solid #ffffff16;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5}header b{letter-spacing:1.5px;color:var(--gold);font-size:13px}header small{display:block;color:#aaa;font-size:10px;letter-spacing:1px}#caseStatus{font-size:11px;color:#ddd;background:#34313a;padding:6px 9px;border-radius:20px}
+main{padding:12px;display:grid;gap:12px}.scene{position:relative;min-height:390px;height:min(56vh,540px);overflow:hidden;border:1px solid #5a4c4b;border-radius:14px;background:linear-gradient(180deg,#171c28 0%,#34313a 55%,#17191f 100%)}
+.window{position:absolute;left:6%;top:7%;width:25%;height:35%;border:7px solid #3c3335;background:linear-gradient(130deg,#152334,#33485a 55%,#101722);box-shadow:0 0 30px #8aa6c433 inset}.window:before,.window:after{content:"";position:absolute;background:#56494b}.window:before{width:5px;height:100%;left:48%}.window:after{height:5px;width:100%;top:48%}
+.rain{position:absolute;inset:0;opacity:.23;background-image:repeating-linear-gradient(110deg,transparent 0 13px,#a6b8c9 14px 15px,transparent 16px 28px);pointer-events:none}
+.wall{position:absolute;inset:0 0 34%;background:linear-gradient(90deg,#24252d,#3c3538 48%,#262832);border-bottom:9px solid #51434a}
+.floor{position:absolute;bottom:0;height:36%;width:100%;background:repeating-linear-gradient(90deg,#4a3b3b 0 2px,#3c3033 2px 78px),repeating-linear-gradient(0deg,#0000 0 48px,#1b171b 49px 51px);transform:perspective(300px) rotateX(2deg);box-shadow:inset 0 15px 35px #0008}
+.rug{position:absolute;bottom:7%;left:28%;width:46%;height:22%;background:linear-gradient(135deg,#54434a,#302b34);border:2px solid #80646a;transform:skewX(-8deg);border-radius:6px}
+.desk{position:absolute;right:8%;top:28%;width:31%;height:16%;background:linear-gradient(#6b5146,#3a2c2b);border:3px solid #8b6a57;box-shadow:0 12px 15px #0008}.desk:after{content:"";position:absolute;left:8%;right:8%;bottom:-60px;height:60px;background:#33272a;border-left:5px solid #61463c;border-right:5px solid #61463c}
+.body{position:absolute;left:48%;bottom:16%;width:74px;height:100px;transform:rotate(70deg);filter:drop-shadow(0 8px 6px #0009)}.body:before{content:"";position:absolute;width:40px;height:42px;border-radius:50%;background:#d7b5a2;top:0;left:17px}.body:after{content:"";position:absolute;top:35px;left:4px;width:66px;height:62px;border-radius:20px;background:#343c50}
+.character{position:absolute;bottom:7%;left:7%;width:54px;height:120px;filter:drop-shadow(0 5px 4px #0008);transition:all .45s ease}.character .head{position:absolute;top:0;left:11px;width:34px;height:38px;border-radius:48% 48% 42% 42%;background:#d8b29c;border:2px solid #473a3a}.character .hair{position:absolute;top:-4px;left:8px;width:40px;height:24px;border-radius:60% 50% 20% 20%;background:#28232a;z-index:1}.character .coat{position:absolute;top:34px;left:4px;width:48px;height:75px;background:linear-gradient(90deg,#242c3b,#49566a);border-radius:12px 12px 5px 5px;border:2px solid #1a1b23}.character .legs{position:absolute;bottom:0;left:10px;width:34px;height:22px;border-left:9px solid #171a22;border-right:9px solid #171a22}
+.hotspot{position:absolute;z-index:3;border:1px dashed #e4c78a99;background:#d8b77c18;border-radius:9px;min-width:38px;min-height:32px;display:grid;place-items:center;color:#f5d99e;text-shadow:0 2px 4px #000;font-size:12px;padding:5px 8px;animation:pulse 2s infinite}.hotspot:active{background:#d8b77c66}@keyframes pulse{50%{box-shadow:0 0 16px #d8b77c44}}
+.hs-window{left:8%;top:17%}.hs-desk{right:13%;top:34%}.hs-body{left:45%;bottom:22%}.hs-door{right:2%;top:48%}
+.sceneTitle{position:absolute;top:10px;left:12px;background:#14151bcc;padding:7px 10px;border-radius:8px;font-size:12px;z-index:2}.sceneHint{position:absolute;bottom:9px;left:10px;right:10px;text-align:center;color:#f3e4c7;font-size:11px;text-shadow:0 2px 4px #000;z-index:2}
+.toolbar{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.tool{background:var(--panel2);border:1px solid #ffffff18;padding:10px 4px;border-radius:10px;font-size:11px}.tool strong{display:block;font-size:18px;margin-bottom:2px}.tool.active{border-color:var(--gold);background:#514331}
+.panel{background:var(--panel);border:1px solid #ffffff17;border-radius:13px;padding:12px}.panel h3{margin:0 0 8px;color:var(--gold);font-size:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{background:#191b22;padding:8px;border-radius:9px}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{font-size:17px}.bar{height:5px;background:#45434a;border-radius:5px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);width:35%}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:8px}.primary{background:var(--gold);color:#211c19;padding:12px;border-radius:10px;font-weight:700}.secondary{background:#35333b;padding:12px;border-radius:10px}
+#overlay{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:end;justify-content:center;padding:10px}#overlay.show{display:flex}.modal{width:min(100%,680px);max-height:82dvh;overflow:auto;background:#22252e;border:1px solid #76634a;border-radius:16px;padding:15px;box-shadow:0 10px 50px #000}.modalHead{display:flex;justify-content:space-between;align-items:center;gap:8px}.modal h2{font-size:17px;color:var(--gold);margin:0}.close{background:#3b3d46;border-radius:50%;width:34px;height:34px}.muted{color:var(--muted);font-size:12px;line-height:1.6}.item{background:#191b22;padding:11px;border-radius:10px;margin-top:8px;border:1px solid #ffffff12}.item b{color:#f1d6a5}.item p{margin:5px 0 0;font-size:12px;color:#c8c4c1;line-height:1.5}.suspects{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.sus{background:#191b22;border:1px solid #ffffff16;padding:10px;border-radius:10px;text-align:left}.sus.selected{border-color:var(--gold)}.sus small{display:block;color:#aaa;margin-top:3px}
+.chatline{padding:10px;border-radius:12px;margin:8px 0;max-width:90%;font-size:12px;line-height:1.5}.them{background:#383943;margin-right:auto}.me{background:#69543a;margin-left:auto}.choices{display:grid;gap:7px;margin-top:10px}.choices button{background:#373943;text-align:left;padding:11px;border-radius:9px;font-size:12px;border:1px solid #ffffff12}.choices button:disabled{opacity:.45}
+.evidenceRow{display:flex;justify-content:space-between;gap:8px;align-items:center}.tag{font-size:10px;color:#211d18;background:var(--gold);padding:3px 7px;border-radius:20px}
+@media(min-width:700px){main{grid-template-columns:1.4fr .8fr;align-items:start}.scene{grid-column:1;grid-row:1 / span 3}.side{grid-column:2}.toolbar{grid-column:1}.bottom{grid-column:2}}
+</style></head>
+<body><div id="app">
+<header><div><b>THE LAST ALIBI</b><small>คำให้การสุดท้าย · CASE 01</small></div><div id="caseStatus">● กำลังตรวจสอบที่เกิดเหตุ</div></header>
+<main>
+<section class="scene" id="scene">
+ <div class="wall"></div><div class="window"></div><div class="desk"></div><div class="floor"></div><div class="rug"></div><div class="body"></div><div class="rain"></div>
+ <div class="sceneTitle" id="sceneTitle">ชั้น 2 · ห้องทำงาน</div>
+ <button class="hotspot hs-window" onclick="inspect('window')">หน้าต่าง</button>
+ <button class="hotspot hs-desk" onclick="inspect('desk')">โต๊ะทำงาน</button>
+ <button class="hotspot hs-body" onclick="inspect('body')">ร่างผู้เสียชีวิต</button>
+ <button class="hotspot hs-door" onclick="inspect('door')">ประตู</button>
+ <div class="character" id="player"><div class="hair"></div><div class="head"></div><div class="coat"></div><div class="legs"></div></div>
+ <div class="sceneHint">แตะจุดที่มีกรอบเพื่อเดินเข้าไปตรวจสอบ</div>
+</section>
+<section class="side panel"><h3>สถานะการสืบสวน</h3><div class="stats">
+ <div class="stat"><small>หลักฐาน</small><b id="eCount">0/8</b><div class="bar"><i id="eBar"></i></div></div>
+ <div class="stat"><small>คำให้การ</small><b id="wCount">0/5</b><div class="bar"><i id="wBar"></i></div></div>
+ <div class="stat"><small>ความคืบหน้า</small><b id="progress">0%</b><div class="bar"><i id="pBar"></i></div></div>
+ </div><p class="muted" id="statusText">ยังไม่สามารถสรุปเวลาเกิดเหตุได้ ตรวจสอบห้องให้ละเอียดก่อน</p></section>
+<section class="side panel"><h3>บันทึกคดีล่าสุด</h3><div id="log" class="muted">23:48 น. — คุณมาถึงบ้านหลังเกิดเหตุ<br>ฝนตกหนัก ประตูหน้าบ้านถูกล็อก</div></section>
+<div class="toolbar">
+ <button class="tool" onclick="openTab('evidence')"><strong>🗂️</strong>หลักฐาน <span id="eBadge">0</span></button>
+ <button class="tool" onclick="openTab('statements')"><strong>📋</strong>คำให้การ</button>
+ <button class="tool" onclick="openTab('chat')"><strong>💬</strong>สอบสวน</button>
+ <button class="tool" onclick="openTab('board')"><strong>🧩</strong>เชื่อมโยงคดี</button>
+</div>
+<div class="bottom"><button class="secondary" onclick="changeScene('living')">← ห้องนั่งเล่น</button><button class="secondary" onclick="changeScene('hall')">โถงทางเดิน →</button></div>
+</main></div>
+<div id="overlay"><div class="modal"><div class="modalHead"><h2 id="modalTitle">หลักฐาน</h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+const state={evidence:[],statements:{},chats:{},flags:{},scene:'study',notes:[],progress:0};
+const E={
+ window:{id:'A03',name:'หน้าต่างห้องทำงาน',desc:'หน้าต่างล็อกจากด้านใน ไม่มีรอยงัด แต่ขอบหน้าต่างด้านล่างมีหยดน้ำเล็ก ๆ ทั้งที่ฝนสาดเข้ามาไม่ถึงจุดนี้',hint:'มีบางอย่างไม่สอดคล้องกับสภาพอากาศ',clue:'หยดน้ำบนขอบหน้าต่าง'},
+ desk:{id:'A02',name:'นาฬิกาตั้งโต๊ะ',desc:'นาฬิกาหยุดที่ 23:10 น. แต่เข็มวินาทีไม่ได้ค้างในตำแหน่งปกติ ฝาหลังมีรอยเปิดใหม่',hint:'เวลาอาจถูกจัดฉาก',clue:'นาฬิกาหยุดเดิน 23:10'},
+ body:{id:'A01',name:'บริเวณผู้เสียชีวิต',desc:'พบชเว ซอนอูเสียชีวิตข้างโต๊ะทำงาน มีรอยช้ำที่ข้อมือ และแก้วน้ำแตกอยู่ใกล้มือ ไม่ควรสรุปเวลาเสียชีวิตจากนาฬิกาเพียงเรือนเดียว',hint:'ต้องรอผลตรวจเพิ่มเติม',clue:'รอยช้ำที่ข้อมือ'},
+ door:{id:'A04',name:'กลอนประตู',desc:'กลอนแบบหมุนล็อกจากด้านใน มีรอยขีดบาง ๆ ใกล้ช่องกุญแจ แต่ยังบอกไม่ได้ว่าเกิดจากอะไร',hint:'ตรวจสอบกลไกล็อกและเปรียบเทียบคำให้การ',clue:'รอยขีดใกล้ช่องกุญแจ'},
+ glass:{id:'A05',name:'แก้วเครื่องดื่ม',desc:'แก้วแตกมีคราบเครื่องดื่มติดอยู่ และมีรอยนิ้วมือมากกว่าหนึ่งชุด ต้องส่งตรวจ ไม่ควรระบุเจ้าของจากการคาดเดา',hint:'มีผู้สัมผัสแก้วมากกว่าหนึ่งคน',clue:'แก้วเครื่องดื่มแตก'},
+ note:{id:'A06',name:'กระดาษฉีกใต้โต๊ะ',desc:'พบเศษกระดาษเขียนว่า “อย่าให้พวกเขารู้เรื่องคืนนั้น” ลายมือยังไม่ชัดพอระบุคนเขียน',hint:'อาจเชื่อมกับความลับในอดีต',clue:'ข้อความปริศนา'}
+};
+const people=[
+ {id:'minjun',name:'คิม มินจุน',role:'เจ้าของบ้าน',intro:'ผมเป็นคนจัดปาร์ตี้เองครับ แต่ผมไม่ได้ขึ้นไปชั้นสองหลังอาหารเย็น',q:['คุณกับซอนอูมีปัญหาอะไรกันไหม?','ทำไมนาฬิกาในห้องทำงานถึงหยุด?','คุณเห็นใครขึ้นไปชั้นสองหรือเปล่า?']},
+ {id:'seoyeon',name:'ฮัน ซอยอน',role:'เพื่อนสนิท · ผู้พบศพ',intro:'ฉันขึ้นไปตามซอนอูเพราะเขาหายไปนาน พอเปิดประตูก็เห็นเขานอนอยู่ตรงนั้น',q:['คุณเปิดประตูห้องได้อย่างไร?','ก่อนพบศพ คุณได้ยินเสียงอะไรไหม?','ทำไมคุณถึงขึ้นไปตามเขา?']},
+ {id:'taehyun',name:'อี แทฮยอน',role:'นักศึกษาแพทย์',intro:'ผมไม่อยากให้ใครด่วนสรุปครับ สภาพร่างกายยังบอกเวลาแน่นอนไม่ได้',q:['คุณประเมินเวลาเสียชีวิตได้ไหม?','คุณรู้จักยาที่ซอนอูใช้หรือเปล่า?','คุณอยู่ที่ไหนช่วง 23:00 น.?']},
+ {id:'jiwoo',name:'พัค จีอู',role:'เพื่อนร่วมงาน',intro:'ฉันทะเลาะกับเขาจริง แต่เราเคลียร์กันแล้ว อย่าเอาเรื่องนั้นมาตัดสินฉัน',q:['ทะเลาะกันเรื่องอะไร?','คุณแตะแก้วเครื่องดื่มไหม?','คุณเห็นกระดาษแผ่นนี้มาก่อนไหม?']},
+ {id:'hy erin',name:'คัง ฮเยริน',role:'เพื่อนเก่า',intro:'ทุกคนกำลังพูดไม่หมดค่ะ แต่ฉันไม่คิดว่าการเดาไปเองจะช่วยอะไร',q:['คุณหมายถึงใครพูดไม่หมด?','คุณรู้เรื่องคืนนั้นอะไร?','คุณเห็นซอนอูครั้งสุดท้ายเมื่อไร?']}
+];
+const answers={
+ minjun:['เราเคยมีเรื่องเงินกัน แต่ไม่ใช่เรื่องใหญ่','นาฬิกาเรือนนั้นเสียบ่อย ผมไม่ได้แตะมันคืนนี้','ผมเห็นซอยอนเดินขึ้นไป แต่ไม่รู้ว่าเวลาไหน'],
+ seoyeon:['ประตูไม่ได้เปิดง่าย ๆ ค่ะ ฉันเรียกอยู่พักหนึ่งก่อนมีคนมาช่วย','เหมือนเสียงของตก แต่ฉันไม่แน่ใจว่าเป็นชั้นบนหรือห้องครัว','เขาส่งข้อความมาบอกให้ฉันขึ้นไปคุย แต่ข้อความนั้นหายไปแล้ว'],
+ taehyun:['ผมยังยืนยันเวลาไม่ได้ ต้องตรวจร่างกายและข้อมูลอื่นประกอบ','ผมรู้แค่ว่าเขากินยาประจำ ไม่ทราบรายละเอียด','ผมอยู่ในครัวช่วงหนึ่ง แต่ไม่มีใครอยู่กับผมตลอด'],
+ jiwoo:['เขาพูดถึงเอกสารเก่าที่ไม่ควรถูกเปิดอีก','ฉันยกแก้วไปเก็บหลายใบ แต่จำไม่ได้ว่าใบไหนเป็นของใคร','ไม่เคยเห็นค่ะ แต่ประโยคนั้นเหมือนสิ่งที่เขาเคยพูด'],
+ 'hy erin':['ฉันยังไม่อยากกล่าวหาใครโดยไม่มีหลักฐาน','มีเรื่องหนึ่งเมื่อหลายปีก่อนที่ทั้งหกคนตกลงว่าจะไม่พูดถึง','ฉันเห็นเขาที่บันไดก่อนทุกคนแยกย้าย']
+};
+function save(){localStorage.setItem('lastAlibiSave',JSON.stringify(state))}
+function addLog(t){state.notes.unshift(t);document.getElementById('log').innerHTML=state.notes.slice(0,3).map(x=>'• '+x).join('<br>');save()}
+function update(){let e=state.evidence.length,w=Object.keys(state.statements).length,p=Math.min(100,Math.round((e/8*55)+(w/5*35)+(Object.keys(state.chats).length/5*10)));document.getElementById('eCount').textContent=e+'/8';document.getElementById('wCount').textContent=w+'/5';document.getElementById('progress').textContent=p+'%';document.getElementById('eBar').style.width=(e/8*100)+'%';document.getElementById('wBar').style.width=(w/5*100)+'%';document.getElementById('pBar').style.width=p+'%';document.getElementById('eBadge').textContent=e;document.getElementById('statusText').textContent=p<40?'ยังมีข้อมูลไม่พอ อย่าเพิ่งสรุปคดี ตรวจสอบจุดเกิดเหตุและสอบถามทุกคน':p<75?'เริ่มเห็นความขัดแย้งในคำให้การแล้ว ลองนำหลักฐานไปถามผู้ต้องสงสัย':'ข้อมูลเริ่มเชื่อมโยงกัน แต่ยังต้องตรวจสอบข้อขัดแย้งก่อนกล่าวหา';save()}
+function show(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('overlay').classList.add('show')}
+function closeModal(){document.getElementById('overlay').classList.remove('show')}
+function inspect(key){let x=E[key];if(!x)return;let found=state.evidence.includes(x.id);let extra=key==='body'?'<button class="primary" onclick="collect(\'A05\',\'แก้วเครื่องดื่มแตก\',\'พบแก้วแตกใกล้มือผู้เสียชีวิต มีรอยนิ้วมือหลายชุด\')">เก็บแก้วเครื่องดื่ม</button>':'';show(x.name,`<p class="muted">${x.desc}</p><div class="item"><b>ข้อสังเกต</b><p>${x.hint}</p></div>${found?'<p class="tag">บันทึกในแฟ้มแล้ว</p>':`<button class="primary" onclick="collect('${x.id}','${x.name}','${x.desc.replace(/'/g,"\\'")}')">＋ เก็บเป็นหลักฐาน</button>`}${extra}`);let pos={window:'8%',desk:'64%',body:'44%',door:'82%'};document.getElementById('player').style.left=pos[key]||'45%'}
+function collect(id,name,desc){if(!state.evidence.includes(id)){state.evidence.push(id);addLog('เก็บหลักฐาน '+id+' — '+name);update()}show('บันทึกหลักฐานแล้ว',`<div class="item"><b>${id} · ${name}</b><p>${desc}</p></div><p class="muted">หลักฐานถูกบันทึกในแฟ้มคดีแล้ว สามารถเปิดดูได้ตลอดเวลา</p>`)}
+function openTab(tab){if(tab==='evidence'){let h=state.evidence.length?state.evidence.map(id=>{let x=Object.values(E).find(a=>a.id===id);return `<div class="item"><div class="evidenceRow"><b>${id} · ${x?.name||'หลักฐานเพิ่มเติม'}</b><span class="tag">เก็บแล้ว</span></div><p>${x?.desc||'บันทึกไว้ในแฟ้มคดี'}</p></div>`}).join(''):'<p class="muted">ยังไม่มีหลักฐานที่เก็บไว้ แตะวัตถุในฉากเพื่อเริ่มค้นหา</p>';show('🗂️ แฟ้มหลักฐาน',h)}
+if(tab==='statements'){let h=people.map(p=>`<div class="item"><b>${p.name}</b><p>${state.statements[p.id]||'ยังไม่ได้บันทึกคำให้การ'}</p></div>`).join('');show('📋 คำให้การที่บันทึกไว้',h)}
+if(tab==='chat'){show('💬 ห้องสอบสวน',`<p class="muted">เลือกบุคคลเพื่อเปิดบทสนทนา การถามบางคำถามจะปลดล็อกเมื่อพบหลักฐานที่เกี่ยวข้อง</p><div class="suspects">${people.map(p=>`<button class="sus" onclick="chat('${p.id}')">${p.name}<small>${p.role}</small></button>`).join('')}</div>`)}
+if(tab==='board'){let enough=state.evidence.length>=3&&Object.keys(state.statements).length>=2;show('🧩 กระดานเชื่อมโยงคดี',`<p class="muted">อย่าเพิ่งสรุปจากเบาะแสชิ้นเดียว เปรียบเทียบเวลาจากนาฬิกา สภาพหน้าต่าง และคำให้การของคนในบ้าน</p><div class="item"><b>สิ่งที่ยังต้องพิสูจน์</b><p>• เวลา 23:10 เป็นเวลาเกิดเหตุจริงหรือไม่<br>• ใครมีโอกาสแตะกลอนประตู<br>• ข้อความใต้โต๊ะเกี่ยวข้องกับความลับในอดีตอย่างไร</p></div>${enough?'<div class="item"><b>ข้อสังเกตใหม่</b><p>คำให้การเรื่องตำแหน่งของแต่ละคนยังไม่สามารถยืนยันด้วยพยานอิสระได้</p></div>':'<p class="muted">ปลดล็อกข้อสังเกตเพิ่มเติมเมื่อเก็บหลักฐานอย่างน้อย 3 ชิ้นและบันทึกคำให้การ 2 คน</p>'}`)}}
+function chat(id){let p=people.find(x=>x.id===id),idx=people.indexOf(p),hist=state.chats[id]||[];let lines=hist.map(m=>`<div class="chatline ${m.who}">${m.text}</div>`).join('');let qs=p.q.map((q,i)=>`<button onclick="ask('${id}',${i})">${q}</button>`).join('');show('สอบสวน · '+p.name,`<div class="chatline them">${p.intro}</div>${lines}<div class="choices">${qs}</div><p class="muted">คำให้การที่บันทึกไว้จะยังอยู่ในแฟ้ม แม้ปิดหน้าต่างนี้</p>`)}
+function ask(id,i){let p=people.find(x=>x.id===id),q=p.q[i],a=answers[id][i];let arr=state.chats[id]||[];if(arr.some(m=>m.q===i)){show('สอบสวน · '+p.name,`<div class="chatline them">${p.intro}</div>${arr.map(m=>`<div class="chatline ${m.who}">${m.text}</div>`).join('')}<p class="muted">คุณถามคำถามนี้ไปแล้ว ลองตรวจหลักฐานหรือเลือกประเด็นอื่น</p><div class="choices">${p.q.map((x,j)=>`<button onclick="ask('${id}',${j})">${x}</button>`).join('')}</div>`);return}arr.push({who:'me',text:q,q:i},{who:'them',text:a,q:i});state.chats[id]=arr;state.statements[id]=(state.statements[id]||'')+`<br>ถาม: ${q}<br>ตอบ: ${a}`;addLog('บันทึกคำให้การของ '+p.name);update();chat(id)}
+function changeScene(s){state.scene=s;let names={living:'ชั้น 1 · ห้องนั่งเล่น',hall:'ชั้น 2 · โถงทางเดิน',study:'ชั้น 2 · ห้องทำงาน'};document.getElementById('sceneTitle').textContent=names[s];if(s==='living'){show('ห้องนั่งเล่น','<p class="muted">โซฟาถูกเลื่อนออกจากตำแหน่งเดิม แก้วเครื่องดื่มหลายใบวางอยู่บนโต๊ะ มีร่องรอยว่าปาร์ตี้เพิ่งจบลง</p><div class="item"><b>โต๊ะกลาง</b><p>แก้วบางใบมีคราบลิปสติกและรอยนิ้วมือ</p><button class="primary" onclick="collect(\'A07\',\'แก้วบนโต๊ะกลาง\',\'แก้วหลายใบถูกย้ายตำแหน่งหลังปาร์ตี้\')">เก็บหลักฐาน</button></div>')}else if(s==='hall'){show('โถงทางเดิน','<p class="muted">ไฟทางเดินกะพริบเป็นช่วง ๆ พรมบริเวณบันไดมีรอยกดทับ แต่ยังไม่ชัดว่าเป็นรอยใหม่หรือเก่า</p><div class="item"><b>พรมหน้าบันได</b><p>พบเส้นใยผ้าสีเข้มติดอยู่</p><button class="primary" onclick="collect(\'A08\',\'เส้นใยผ้าสีเข้ม\',\'เส้นใยผ้าติดอยู่บนพรมหน้าบันได รอเทียบกับเสื้อผ้า\')">เก็บหลักฐาน</button></div>')}else{show('ห้องทำงาน','<p class="muted">คุณกลับมายังห้องเกิดเหตุ ตรวจสอบวัตถุที่มีกรอบเรืองแสงได้</p>')}}
+const old=localStorage.getItem('lastAlibiSave');if(old){try{let s=JSON.parse(old);Object.assign(state,s)}catch(e){}}
+update();
+</script></body></html>
